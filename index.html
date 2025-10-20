@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Bạn Hà Triii xinh gái - Happy 20/10</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Oswald:wght@500&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Oswald:wght@500&display=swap');
+
+        /* Hiệu ứng hạt lấp lánh (Glitter/Dust) cho nền */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ff007f, #00ffff); /* Neon Pink to Cyan */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            overflow-x: hidden; /* Ngăn cuộn ngang */
+            position: relative;
+            animation: backgroundShift 15s infinite alternate; /* Nền thay đổi màu nhẹ */
+        }
+
+        @keyframes backgroundShift {
+            0% { background: linear-gradient(135deg, #ff007f, #00ffff); }
+            50% { background: linear-gradient(135deg, #ffff00, #ff00aa); }
+            100% { background: linear-gradient(135deg, #00ffaa, #ff007f); }
+        }
+
+        .card-container {
+            width: 95%;
+            max-width: 800px;
+            margin-top: 30px;
+            margin-bottom: 50px;
+            perspective: 1000px; /* Thêm hiệu ứng 3D */
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 8px solid #ffde00; /* Vàng rực rỡ */
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 30px #00ffff; /* Bóng đổ kèm ánh sáng Neon */
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            transform: rotateY(0deg);
+            animation: flipIn 1.5s ease-out forwards;
+            transition: transform 0.5s ease;
+        }
+
+        @keyframes flipIn {
+            0% { transform: rotateY(90deg) scale(0.5); opacity: 0; }
+            100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+        }
+
+        .card:hover {
+            transform: rotateY(5deg) scale(1.01);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 50px #ff007f;
+        }
+
+        .header {
+            font-family: 'Oswald', sans-serif;
+            color: #ff007f; /* Neon Pink */
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff; /* Hiệu ứng Glow Cyan */
+            letter-spacing: 3px;
+        }
+
+        .subheader {
+            color: #00ffff;
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px #333;
+        }
+
+        /* --- Vùng Ảnh Grid --- */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 cột bằng nhau */
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .photo-item {
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%; /* Giữ khung tỉ lệ vuông */
+            overflow: hidden; /* **Quan trọng: để cắt phần thừa** */
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 3px solid #ff007f;
+            animation: pulse 2s infinite alternate; 
+            /* Bỏ display:flex, justify-content, align-items ở đây vì chúng ta sẽ dùng object-fit: cover */
+        }
+
+        .photo {
+            position: absolute; /* **Quan trọng: để ảnh lấp đầy khung cha** */
+            top: 0; /* **Quan trọng** */
+            left: 0; /* **Quan trọng** */
+            width: 100%; /* **Quan trọng: ảnh sẽ lấp đầy chiều rộng của khung vuông** */
+            height: 100%; /* **Quan trọng: ảnh sẽ lấp đầy chiều cao của khung vuông** */
+            object-fit: cover; /* **FIX: ảnh sẽ lấp đầy khung và cắt phần thừa** */
+            object-position: center center; /* **FIX: căn giữa ảnh, ưu tiên hiển thị phần trung tâm** */
+            transition: filter 0.3s;
+        }
+
+        .photo-item:hover .photo {
+            filter: brightness(1.1) saturate(1.2); 
+        }
+        
+        @keyframes pulse {
+            from { transform: scale(1); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); }
+            to { transform: scale(1.02); box-shadow: 0 0 20px #ff007f; }
+        }
+
+        /* --- Nội dung và chữ ký --- */
+        .message {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            font-size: 1.1em;
+            line-height: 1.6;
+            text-align: left;
+            margin: 20px 0;
+            padding: 0 15px;
+        }
+
+        .message p {
+            margin-bottom: 15px;
+        }
+        
+        .message strong {
+            color: #ff007f;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-size: 1.2em;
+            color: #00ffff; 
+            font-weight: 900;
+            border-top: 3px dashed #ffde00;
+            padding-top: 15px;
+            text-align: right;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            animation: signatureWiggle 1.5s infinite alternate;
+        }
+        
+        @keyframes signatureWiggle {
+            from { transform: translateX(0) rotate(0deg); }
+            to { transform: translateX(-5px) rotate(-1deg); }
+        }
+        
+        /* Hiệu ứng ngôi sao lấp lánh (CSS Stars) */
+        .star {
+            width: 5px;
+            height: 5px;
+            background-color: #ffff00;
+            position: fixed;
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle 3s infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.5); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+
+    </style>
+</head>
+<body>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const numStars = 50; 
+            for (let i = 0; i < numStars; i++) {
+                let star = document.createElement('div');
+                star.classList.add('star');
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(star);
+            }
+        });
+    </script>
+    
+    <div class="card-container">
+        <div class="card">
+            <div class="header">LEVEL UP: Chúc Mừng 20/10 🎉</div>
+            <div class="subheader">Gửi trái tim nhỏ bé của anh Núi, anh...- Hoàng Hà Chi! 🔋</div>
+
+            <div class="photo-grid">
+                <div class="photo-item"><img src="crush1.png" alt="Ảnh 1" class="photo"></div>
+                <div class="photo-item"><img src="crush2.png" alt="Ảnh 2" class="photo"></div>
+                <div class="photo-item"><img src="crush3.jpg" alt="Ảnh 3" class="photo"></div>
+                <div class="photo-item"><img src="crush4.jpg" alt="Ảnh 4" class="photo"></div>
+                <div class="photo-item"><img src="crush5.jpg" alt="Ảnh 5" class="photo"></div>
+                <div class="photo-item"><img src="crush6.jpg" alt="Ảnh 6" class="photo"></div>
+            </div>
+
+            <div class="message">
+                <p>Này Chi! Nhân ngày special này ✨, tui gửi bạn một lời chúc siêu real và chân thành (như chiếc card này).</p>
+                <p>Chúc bạn luôn: </p>
+                <ul>
+                    <li>Thật "slay" 💅 và "visual" đỉnh cao 🤩,xứng danh em xinh thứ 31, làm background của mọi tấm hình đều phải lép vế!</li>
+                    <li>Vibe tích cực ☀️, luôn sạc đầy năng lượng để đối phó với deadline ✍️ và những khó khăn trong cuộc sống.</li>
+                    <li>Tìm được "bestie" (người bạn đồng hành) tốt nhất 👯‍♀️, người mà không cần nói gì cũng hiểu ý bạn (như cách tui hiểu bạn thích gì đó! 😉).</li>
+                </ul>
+                <p>Nói chung, cứ "chill" 🧘‍♀️ và làm những gì bạn thích, vì bạn "chất" ✨ nhất khi là chính mình. Nếu cuộc sống có "bug" 🐛 hay "lag" 🐌 quá, cứ "ping" 📲 tui một tiếng, tui sửa lỗi miễn phí.</p>
+                <p>P/s: Chiếc card này có 6 slot ảnh 🖼️, chỉ vì tui thấy bạn có 6 góc mặt (và 6 khoảnh khắc) đều đáng để "save" 💾 lại. Happy 20/10! 💖</p>
+            </div>
+
+            <div class="signature">
+                From: Tấm thân nhỏ bé của cậu hihi 👀
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
